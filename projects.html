@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects | Tadiwanashe Chitekedza</title>
+<meta name="description" content="Case studies by Tadiwanashe Chitekedza: SchemaScope, a Python database documentation tool, a relational student database, an HTML registration form and a portfolio site.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a2540'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='700' text-anchor='middle' fill='%238be9dd'%3ETC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+ <div class="wrap">
+  <a class="brand" href="index.html">Tadiwanashe Chitekedza</a>
+  <button class="toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+  <ul class="menu" id="menu">
+   <li><a href="index.html">Home</a></li>
+   <li><a href="projects.html" aria-current="page">Projects</a></li>
+   <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+ </div>
+</nav>
+
+<header class="pagehead"><div class="wrap">
+ <h1>Project case studies</h1>
+ <p>What I built, how I built it, and what it shows about how I work.</p>
+</div></header>
+
+<main id="main" class="wrap" style="padding-block:2.5rem">
+
+<article class="case">
+ <h2>SchemaScope</h2>
+ <p class="sum">A command-line tool that turns a SQLite database into a Markdown data dictionary.</p>
+ <dl>
+  <dt>The problem</dt><dd>Documenting a database by hand is slow and goes out of date quickly. SchemaScope inspects the database itself, so the documentation always matches the real schema.</dd>
+  <dt>What I built</dt><dd><ul>
+   <li>Finds every user table and lists each column's name, data type and primary key status</li>
+   <li>Flags tables that have no primary key</li>
+   <li>Opens the database in <strong>read-only mode</strong>, so it can never modify the database it documents</li>
+   <li>Checks that the file exists and is a real SQLite database before running</li>
+   <li>Saves the report as a Markdown file next to the database</li></ul></dd>
+  <dt>Example output</dt><dd><div class="scroll"><table><caption>Excerpt: <code>books</code> table from the sample library database</caption>
+   <thead><tr><th>Column</th><th>Data Type</th><th>Primary Key</th></tr></thead>
+   <tbody><tr><td>book_id</td><td>INTEGER</td><td>Yes</td></tr><tr><td>title</td><td>TEXT</td><td></td></tr>
+   <tr><td>isbn</td><td>TEXT</td><td></td></tr><tr><td>publication_year</td><td>INTEGER</td><td></td></tr></tbody></table></div></dd>
+  <dt>How it's organized</dt><dd>Small single-purpose functions: opening and validating the connection, reading table names from <code>sqlite_master</code>, reading columns with <code>PRAGMA table_info</code>, building the report with <code>tabulate</code>, and saving it.</dd>
+  <dt>Skills shown</dt><dd><ul class="tags"><li>Python</li><li>SQLite</li><li>Schema introspection</li><li>Input validation</li><li>Safe, read-only design</li></ul></dd>
+  <dt>What's next</dt><dd>Foreign keys, indexes, row counts, NOT NULL and default values, a command-line argument for the database path, and more schema audit checks. MIT licensed.</dd>
+ </dl>
+ <p style="margin-top:1.2rem"><a class="btn solid" href="https://github.com/Tadiwanashe-Chitekedza/schemascope">View source on GitHub</a>
+ <a class="btn solid" href="https://github.com/Tadiwanashe-Chitekedza/schemascope/blob/main/examples/library_test_data_dictionary.md" style="margin-left:8px">See a sample report</a></p>
+</article>
+
+<article class="case">
+ <h2>Student Records Database</h2>
+ <p class="sum">A relational database designed for data integrity.</p>
+ <dl>
+  <dt>Goal</dt><dd>Organize student information so it is consistent, non-redundant and easy to query.</dd>
+  <dt>What I built</dt><dd><ul><li>Tables with primary and foreign keys</li><li>Defined relationships between entities</li><li>Normalization to reduce duplicated data</li></ul></dd>
+  <dt>Skills shown</dt><dd><ul class="tags"><li>SQL</li><li>Data modeling</li><li>Normalization</li><li>Data integrity</li></ul></dd>
+  <dt>What I learned</dt><dd>Good design up front prevents data problems later.</dd>
+ </dl>
+</article>
+
+<article class="case">
+ <h2>Student Registration Form</h2>
+ <p class="sum">An accessible form for collecting user information.</p>
+ <dl>
+  <dt>What I built</dt><dd>A form with text, email and phone fields, labels, fieldsets, required-field validation and submission controls.</dd>
+  <dt>Skills shown</dt><dd><ul class="tags"><li>HTML</li><li>Form validation</li><li>Accessibility</li></ul></dd>
+ </dl>
+</article>
+
+<article class="case">
+ <h2>Personal Portfolio Website</h2>
+ <p class="sum">The site you're on now.</p>
+ <dl>
+  <dt>What I built</dt><dd>A responsive, multi-page site with semantic HTML, keyboard-friendly navigation and a mobile layout.</dd>
+  <dt>Skills shown</dt><dd><ul class="tags"><li>HTML</li><li>CSS Grid &amp; Flexbox</li><li>Responsive design</li></ul></dd>
+ </dl>
+</article>
+
+<section aria-labelledby="loc"><h2 id="loc" style="margin-top:1rem">Based in Halifax, NS</h2>
+<iframe title="Map of Halifax, Nova Scotia" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen
+ src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d90835.09399444151!2d-63.71529745599023!3d44.64615942632822!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4b5a211407dbfac1%3A0x666be3a6438b2ddc!2sHalifax%2C%20NS!5e0!3m2!1sen!2sca!4v1795701088832!5m2!1sen!2sca"></iframe></section>
+</main>
+
+<footer><p>&copy; 2026 Tadiwanashe Chitekedza &middot; <a href="index.html">Back to home</a></p></footer>
+<script src="js/main.js"></script>
+</body>
+</html>
