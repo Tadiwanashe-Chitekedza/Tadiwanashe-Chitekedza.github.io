@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Projects | Tadiwanashe Chitekedza</title>
-<meta name="description" content="Case studies by Tadiwanashe Chitekedza: SchemaScope, a Python database documentation tool, a relational student database, an HTML registration form and a portfolio site.">
+<meta name="description" content="Case studies by Tadiwanashe Chitekedza: SchemaScope, a Python database documentation tool, a fictional retail banking database, an HTML registration form and a portfolio site.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a2540'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='700' text-anchor='middle' fill='%238be9dd'%3ETC%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -53,14 +53,27 @@
 </article>
 
 <article class="case">
- <h2>Student Records Database</h2>
- <p class="sum">A relational database designed for data integrity.</p>
+ <h2>Tidewater Bank Database</h2>
+ <p class="sum">A retail banking database where the database itself enforces the bank's rules. Tidewater Bank is fictional and all data is made up.</p>
  <dl>
-  <dt>Goal</dt><dd>Organize student information so it is consistent, non-redundant and easy to query.</dd>
-  <dt>What I built</dt><dd><ul><li>Tables with primary and foreign keys</li><li>Defined relationships between entities</li><li>Normalization to reduce duplicated data</li></ul></dd>
-  <dt>Skills shown</dt><dd><ul class="tags"><li>SQL</li><li>Data modeling</li><li>Normalization</li><li>Data integrity</li></ul></dd>
-  <dt>What I learned</dt><dd>Good design up front prevents data problems later.</dd>
+  <dt>The problem</dt><dd>A bank has to keep money accurate and every change traceable. I wanted to see how much of that can be guaranteed by the database design, not left to application code.</dd>
+  <dt>What I built</dt><dd><ul>
+   <li>10 tables covering branches, customers, accounts, transactions, transfers, loans and an audit log, with primary and foreign keys throughout</li>
+   <li><strong>Triggers</strong> that block overdrafts, block transactions on frozen accounts, and log every account status change automatically</li>
+   <li>Money stored as whole cents to avoid rounding errors, and balances calculated from the transactions through a view, so they cannot drift out of sync</li>
+   <li>Transfers recorded as two linked transactions, with an audit query that checks each one balances</li>
+   <li>10 example queries, including a statement with a running balance (window function), monthly money in and out, branch totals and loan repayment</li>
+   <li>11 automated Python checks of the rules and data integrity; all pass</li></ul></dd>
+  <dt>Example output</dt><dd><div class="scroll"><table><caption>Account statement with a running balance (excerpt)</caption>
+   <thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Running balance</th></tr></thead>
+   <tbody><tr><td>2026-01-05</td><td>Deposit</td><td>2,500.00</td><td>2,500.00</td></tr>
+   <tr><td>2026-01-16</td><td>Withdrawal</td><td>-400.00</td><td>4,200.00</td></tr>
+   <tr><td>2026-01-20</td><td>Transfer Out</td><td>-1,000.00</td><td>3,200.00</td></tr>
+   <tr><td>2026-01-31</td><td>Fee</td><td>-12.95</td><td>3,187.05</td></tr></tbody></table></div></dd>
+  <dt>Skills shown</dt><dd><ul class="tags"><li>SQL</li><li>SQLite</li><li>Data modeling</li><li>Triggers</li><li>Window functions</li><li>Data integrity</li><li>Testing with Python</li></ul></dd>
+  <dt>What's next</dt><dd>A loan repayment schedule, a card and payee table, role-based reporting views, and a PostgreSQL version.</dd>
  </dl>
+ <p style="margin-top:1.2rem"><a class="btn solid" href="https://github.com/Tadiwanashe-Chitekedza/banking-database">View source on GitHub</a></p>
 </article>
 
 <article class="case">
